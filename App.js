@@ -1,11 +1,11 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
+import { StyleSheet, Text, View, TouchableOpacity, FlatList, ScrollView } from 'react-native';
 import { useState } from 'react';
 import CourseInput from './component/CourseInput';
 
 export default function App() {
   const [modalIsVisible, setModalIsVisible] = useState(false)
-
+  const [courses, setCourses] = useState([])
   const startModal = () => {
     setModalIsVisible(true)
 
@@ -17,6 +17,13 @@ export default function App() {
 
   const addCourse = (courseTitle) => {
     console.log(courseTitle)
+    setCourses((curresntCourses) => [
+      ...curresntCourses,
+      {
+        text: courseTitle,
+        id: Math.random().toString()
+      }
+    ])
     endModal()
   }
   return (
@@ -31,9 +38,24 @@ export default function App() {
           <Text style={styles.buttonText}>Kurs Ekle Alanı</Text>
         </TouchableOpacity>
 
-
       </View >
+
       <CourseInput visible={modalIsVisible} onAddCourse={addCourse} onCancel={endModal} />
+
+      <ScrollView style={styles.coursesList}>
+
+        <FlatList
+          nestedScrollEnabled={false}
+          style={{ width: "100%" }}
+          data={courses}
+          renderItem={({ item }) => (
+
+            < View style={styles.button1}>
+              <Text >{item.text}</Text>
+            </>
+          )}
+        />
+      </ScrollView>
     </>
   );
 }
@@ -59,10 +81,30 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: "yellow"
   },
+  button1: {
+    backgroundColor: "#2C2F36", // sarı ton (altın rengi)
+    paddingVertical: 18,
+    borderRadius: 16,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 6,
+    elevation: 5,
+    alignItems: "center",
+    marginTop: 20,
+    borderWidth: 1,
+    borderColor: "yellow"
+  },
   buttonText: {
     color: "#fff", // koyu zemin üzerinde okunaklı yazı
     fontSize: 18,
     fontWeight: "bold",
     letterSpacing: 1,
   },
+  coursesList: {
+    padding: 15,
+    width: "100%",
+    backgroundColor: "rgba(22, 22, 22, 0.85)", // koyu arka plan
+
+  }
 });
