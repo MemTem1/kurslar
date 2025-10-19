@@ -1,7 +1,17 @@
 import { StyleSheet, Text, View, Modal, Image, TextInput, TouchableOpacity } from 'react-native'
-import React from 'react'
+import React, { useState } from 'react'
 
-export default function CourseInput({ visible }) {
+export default function CourseInput({ visible, onAddCourse, onCancel }) {
+    const [endteredCourseText, setendteredCourseText] = useState("")
+    const AddCourseHandler = () => {
+        onAddCourse(endteredCourseText)
+        setendteredCourseText("")
+    }
+    const courseInputHendler = (enteredText) => {
+        setendteredCourseText(enteredText)
+
+
+    }
     return (
         <View>
             <Modal
@@ -13,16 +23,22 @@ export default function CourseInput({ visible }) {
                         style={styles.textInput}
                         placeholder='yeni kurs ekle'
                         placeholderTextColor={"yellow"}
+                        value={endteredCourseText}
+                        onChangeText={courseInputHendler}
                     />
                     <View style={styles.modalView}>
                         <TouchableOpacity
+                            onPress={AddCourseHandler}
                             activeOpacity={0.5}
                             style={styles.button}>
+
                             <Text style={styles.buttonText}>Ekle</Text>
                         </TouchableOpacity>
                         <TouchableOpacity
                             activeOpacity={0.5}
-                            style={styles.cancelButton}>
+                            style={styles.cancelButton}
+                            onPress={onCancel}>
+
                             <Text style={styles.cancelButtonText}>İptal Et</Text>
                         </TouchableOpacity>
                     </View>

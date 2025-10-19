@@ -5,9 +5,19 @@ import CourseInput from './component/CourseInput';
 
 export default function App() {
   const [modalIsVisible, setModalIsVisible] = useState(false)
+
   const startModal = () => {
     setModalIsVisible(true)
 
+  }
+  const endModal = () => {
+    setModalIsVisible(false)
+
+  }
+
+  const addCourse = (courseTitle) => {
+    console.log(courseTitle)
+    endModal()
   }
   return (
     <>
@@ -23,7 +33,7 @@ export default function App() {
 
 
       </View >
-      <CourseInput visible={modalIsVisible} />
+      <CourseInput visible={modalIsVisible} onAddCourse={addCourse} onCancel={endModal} />
     </>
   );
 }
