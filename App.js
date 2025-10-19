@@ -20,9 +20,10 @@ export default function App() {
 
           <Text style={styles.buttonText}>Kurs Ekle Alanı</Text>
         </TouchableOpacity>
-        <CourseInput visible={modalIsVisible} />
+
 
       </View >
+      <CourseInput visible={modalIsVisible} />
     </>
   );
 }
@@ -30,25 +31,26 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f8eaeaff',
-    alignItems: 'center',
-    padding: 20,
+    backgroundColor: "rgba(22, 22, 22, 0.85)", // koyu arka plan
+    alignItems: "center",
   },
   button: {
-    marginTop: 50,
-    width: "80%", // ekranın %80’i
-    backgroundColor: "#6C63FF", // şık bir mor ton (modern ve profesyonel)
+    width: "80%",
+    backgroundColor: "#2C2F36", // sarı ton (altın rengi)
     paddingVertical: 18,
     borderRadius: 16,
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
     shadowRadius: 6,
-    elevation: 5, // Android gölge efekti
+    elevation: 5,
     alignItems: "center",
+    marginTop: 50,
+    borderWidth: 1,
+    borderColor: "yellow"
   },
   buttonText: {
-    color: "#fff",
+    color: "#fff", // koyu zemin üzerinde okunaklı yazı
     fontSize: 18,
     fontWeight: "bold",
     letterSpacing: 1,
