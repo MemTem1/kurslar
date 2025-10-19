@@ -42,27 +42,24 @@ export default function App() {
 
       <CourseInput visible={modalIsVisible} onAddCourse={addCourse} onCancel={endModal} />
 
-      <ScrollView style={styles.coursesList}>
+      <View style={styles.coursesList}>
 
         <FlatList
-          nestedScrollEnabled={false}
-          style={{ width: "100%" }}
+          style={{ width: "100%", alignItems: "center" }}
           data={courses}
           renderItem={({ item }) => (
-
-            < View style={styles.button1}>
-              <Text >{item.text}</Text>
-            </>
+            <View >
+              <Text style={styles.button1} >{item.text}</Text>
+            </View>
           )}
         />
-      </ScrollView>
+      </View>
     </>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
     backgroundColor: "rgba(22, 22, 22, 0.85)", // koyu arka plan
     alignItems: "center",
   },
@@ -82,18 +79,20 @@ const styles = StyleSheet.create({
     borderColor: "yellow"
   },
   button1: {
-    backgroundColor: "#2C2F36", // sarı ton (altın rengi)
-    paddingVertical: 18,
-    borderRadius: 16,
+    width: "80%",
+    backgroundColor: "#FFCC33", // Logo sarısı
+    color: "#1C1E23", // Koyu metin
+    fontWeight: "bold",
+    fontSize: 16,
+    paddingVertical: 10,
+    paddingHorizontal: 18,
+    borderRadius: 12,
+    marginRight: 10,
+    textAlign: "center",
     shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
-    shadowRadius: 6,
-    elevation: 5,
-    alignItems: "center",
-    marginTop: 20,
-    borderWidth: 1,
-    borderColor: "yellow"
+    shadowRadius: 5,
+    elevation: 4,
   },
   buttonText: {
     color: "#fff", // koyu zemin üzerinde okunaklı yazı
@@ -102,9 +101,10 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
   },
   coursesList: {
-    padding: 15,
-    width: "100%",
-    backgroundColor: "rgba(22, 22, 22, 0.85)", // koyu arka plan
 
-  }
+    flex: 1,
+    backgroundColor: "#1C1E23", // Koyu arka plan
+    paddingVertical: 20,
+    paddingLeft: 10,
+  },
 });
