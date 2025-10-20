@@ -45,10 +45,10 @@ export default function App() {
       <View style={styles.coursesList}>
 
         <FlatList
-          style={{ width: "100%", alignItems: "center" }}
+          style={{ width: "100%", }}
           data={courses}
           renderItem={({ item }) => (
-            <View >
+            <View style={{ marginBottom: 10, alignItems: "center" }}>
               <Text style={styles.button1} >{item.text}</Text>
             </View>
           )}
